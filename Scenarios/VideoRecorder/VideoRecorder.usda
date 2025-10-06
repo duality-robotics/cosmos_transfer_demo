@@ -1,0 +1,61 @@
+#usda 1.0
+(
+#FalconEditorCompatible
+
+	"Scenario definition"
+	defaultPrim = "Simulation"
+	upAxis = "Z"
+)
+
+def Scope "Simulation"
+{
+	string PythonClass = "VideoRecorder"
+	string PythonModule = "VideoRecorder"
+	asset[] PythonPath = [@./@, @../../Twins/@]
+	double3 xformOp:scale = (1, 1, 1)
+	double3 xformOp:translate = (0, 0, 0)
+	token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+
+	def Scope "World"
+	{
+		def dtEncapsulation "Actor_4"
+		(
+			references = @../../Twins/Sedona/Sedona.usda@
+		)
+		{
+			double3 xformOp:translate = (0, 0, 0)
+			token[] xformOpOrder = ["xformOp:translate"]
+		}
+	}
+
+	def Scope "Characters"
+	{
+
+		def dtEncapsulation "ThirdPersonCharacter_C_0"
+		(
+			references = @../../Twins/FixedBase/FixedBase.usda@
+		)
+		{
+			def CaptureSensor "CaptureSensor_BP_C_0"
+			{
+				bool bPeregrineIgnore = true
+				bool bManualExposure = true
+				float ExposureCompensation = 10.0
+				int ImageBufferWidth = 256
+				int ImageBufferHeight = 256
+				float HorizontalFOV = 45.0
+				string ActorLabel = "CaptureSensor"
+				double3 xformOp:translate = (0.0, 0.0, 0)
+				double xformOp:rotateX:spinX = 0.0
+				double xformOp:rotateY:spinY = 0.0
+				double xformOp:rotateZ:spinZ = 0.0
+				double3 xformOp:scale = (1.0, 1.0, 1.0)
+				uniform token[] xformOpOrder = ["xformOp:translate","xformOp:rotateX:spinX","xformOp:rotateY:spinY","xformOp:rotateZ:spinZ", "xformOp:scale"]
+			}
+
+			double3 xformOp:rotateXYZ = (0, 0, -189.99999852819045)
+			double3 xformOp:translate = (490.04281, -366.828817, 96.58120400000001)
+			token[] xformOpOrder = ["xformOp:translate","xformOp:rotateXYZ"]
+		}
+	}
+}
