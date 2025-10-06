@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+Output/
+Twins/
+.vscode/
+.gitlab-ci.yml
+
+*.pak
+*.uasset
