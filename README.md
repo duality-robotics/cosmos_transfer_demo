@@ -78,7 +78,7 @@ However, if we do have our own input video which we would like to use as a contr
     "prompt": "The video is set in a modern, well-lit office environment with a sleek, minimalist design. ...",
     "input_video_path" : "assets/example1_input_video.mp4",
     "control_type": {
-   "input_control": "/path/to/control/video",
+        "input_control": "/path/to/control/video",
         "control_weight": 1.0
     }
 }
@@ -111,8 +111,9 @@ PYTHONPATH=$(pwd) torchrun --nproc_per_node=$NUM_GPU --nnodes=1 --node_rank=0 co
     --num_gpus $NUM_GPU
 ```
 ### Command Flags
+Flags here can be passed to the template command above in the following format: `--flag_name flag_val`
+
 ```
-"input_video_path":                 "path/to/input.mp4",
 "num_input_frames":                 1,
 "sigma_max":                        80.0,
 "blur_strength":                    "medium",
